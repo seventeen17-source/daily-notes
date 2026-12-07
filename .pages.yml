@@ -1,0 +1,37 @@
+media:
+  input: docs/public/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: 文章
+    type: collection
+    path: docs/posts
+    filename: "{year}-{month}-{day}-{title}.md"
+    view:
+      fields: [title, date, description]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 发布日期
+        type: date
+        required: true
+      - name: description
+        label: 摘要
+        type: text
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: cover
+        label: 封面图片
+        type: image
+      - name: body
+        label: 正文
+        type: rich-text
