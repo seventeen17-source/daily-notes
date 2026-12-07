@@ -1,0 +1,126 @@
+/* Article list: bordered, collapsible cards */
+.post-list {
+  display: grid;
+  gap: 14px;
+  margin: 24px 0 40px;
+}
+
+.post-card {
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.post-card:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.post-card[open] {
+  background: var(--vp-c-bg-soft);
+  border-color: var(--vp-c-brand-1);
+}
+
+.post-card__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.post-card__summary::-webkit-details-marker {
+  display: none;
+}
+
+.post-card__summary::marker {
+  content: "";
+}
+
+.post-card__main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.post-card__title {
+  color: var(--vp-c-text-1);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.post-card__date {
+  color: var(--vp-c-text-3);
+  font-size: 0.82rem;
+}
+
+.post-card__toggle {
+  flex: 0 0 auto;
+  color: var(--vp-c-brand-1);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.post-card__toggle::after {
+  content: "＋ 展开";
+}
+
+.post-card[open] .post-card__toggle::after {
+  content: "− 收起";
+}
+
+.post-card__body {
+  padding: 14px 20px 18px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.post-card__description {
+  margin: 0 0 14px;
+  color: var(--vp-c-text-2);
+  line-height: 1.8;
+}
+
+.post-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vp-c-brand-1);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.post-card__link:hover {
+  color: var(--vp-c-brand-2);
+  text-decoration: underline;
+}
+
+.post-empty {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px dashed var(--vp-c-divider);
+  border-radius: 12px;
+  color: var(--vp-c-text-2);
+}
+
+@media (max-width: 640px) {
+  .post-card__summary {
+    padding: 14px 15px;
+    gap: 10px;
+  }
+
+  .post-card__body {
+    padding: 12px 15px 15px;
+  }
+
+  .post-card__toggle {
+    font-size: 0.78rem;
+  }
+}
